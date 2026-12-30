@@ -1,0 +1,30 @@
+name: Rotate Profile Meme
+
+on:
+  schedule:
+    # Runs every 12 hours (00:00 and 12:00 UTC)
+    - cron: "0 */12 * * *"
+  workflow_dispatch: # Lets you trigger a rotation manually anytime
+
+permissions:
+  contents: write
+
+jobs:
+  rotate-meme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repo
+        uses: actions/checkout@v4
+
+      - name: Pick a new random meme
+        run: python3 scripts/rotate_meme.py
+
+      - name: Commit updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: rotate profile meme"
+            git push
+          fi
