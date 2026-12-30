@@ -2,6 +2,6 @@
 
 <!-- MEME:START -->
 <p align="center">
-  <img src="https://media.giphy.com/media/l4rKv47lLAbJKTxnrf/giphy.gif" alt="Hold Up Let Him Cook" width="420" />
+  <img src="https://media.giphy.com/media/SaX384PjtDl2U/giphy.gif" alt="Wolf of Wall Street" width="420" />
 </p>
 <!-- MEME:END -->
